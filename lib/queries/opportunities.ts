@@ -1,5 +1,10 @@
 import { createClient } from '@/lib/supabase/server'
-import type { Opportunity, ResearchPaper, AppBlueprint } from '@/lib/types'
+import type { Opportunity, ResearchPaper, AppBlueprint, AppPrototype } from '@/lib/types'
+
+export interface OpportunityWithPrototype extends Opportunity {
+  prototype: AppPrototype | null
+  blueprintAppName: string | null
+}
 
 function mapRow(row: Record<string, unknown>): Opportunity {
   const scores = {
@@ -165,4 +170,54 @@ function mapBlueprintRow(row: Record<string, unknown>): AppBlueprint {
     createdAt: String(row.created_at),
     updatedAt: String(row.updated_at),
   }
+}
+
+export async function getOpportunitiesWithPrototypes(
+  page = 1,
+  limit = 12
+): Promise<{ items: OpportunityWithPrototype[]; total: number; hasMore: boolean }> {
+  const supabase = await createClient()
+  const from = (page - 1) * limit
+  const to = from + limit - 1
+
+  const { data, error, count } = await supabase
+    .from('opportunities')
+    .select('*, research_papers(*), app_prototypes(id, opportunity_id, blueprint_id, html, version, generation_notes, created_at), app_blueprints(app_name)', { count: 'exact' })
+    .eq('is_published', true)
+    .order('featured_date', { ascending: false, nullsFirst: false })
+    .order('created_at', { ascending: false })
+    .range(from, to)
+
+  if (error) throw new Error(error.message)
+
+  const items = (data ?? []).map((row) => {
+    const opportunity = mapRow(row as unknown as Record<string, unknown>)
+    const prototypes = (row as Record<string, unknown>).app_prototypes as Record<string, unknown>[] | null
+    const blueprints = (row as Record<string, unknown>).app_blueprints as Record<string, unknown>[] | null
+
+    // Get the highest-version prototype
+    let prototype: AppPrototype | null = null
+    if (prototypes && prototypes.length > 0) {
+      const sorted = [...prototypes].sort((a, b) => Number(b.version) - Number(a.version))
+      const p = sorted[0]
+      prototype = {
+        id: String(p.id),
+        opportunityId: String(p.opportunity_id),
+        blueprintId: p.blueprint_id ? String(p.blueprint_id) : null,
+        html: String(p.html),
+        version: Number(p.version),
+        generationNotes: p.generation_notes ? String(p.generation_notes) : null,
+        createdAt: String(p.created_at),
+      }
+    }
+
+    const blueprintAppName = blueprints && blueprints.length > 0
+      ? String(blueprints[0].app_name)
+      : null
+
+    return { ...opportunity, prototype, blueprintAppName }
+  })
+
+  const total = count ?? 0
+  return { items, total, hasMore: to + 1 < total }
 }

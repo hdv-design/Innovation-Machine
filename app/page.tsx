@@ -2,12 +2,10 @@ import { Suspense } from 'react'
 import { SiteHeader } from '@/components/layout/SiteHeader'
 import { SiteFooter } from '@/components/layout/SiteFooter'
 import { PageContainer } from '@/components/layout/PageContainer'
-import { FeaturedOpportunity } from '@/components/feed/FeaturedOpportunity'
-import { FeedGrid } from '@/components/feed/FeedGrid'
-import { OpportunityCardSkeleton } from '@/components/feed/OpportunityCardSkeleton'
+import { PrototypeGallery } from '@/components/feed/PrototypeGallery'
 import { FeedEmptyState } from '@/components/feed/FeedEmptyState'
 import { Marquee } from '@/components/ui/marquee'
-import { getOpportunities } from '@/lib/queries/opportunities'
+import { getOpportunitiesWithPrototypes } from '@/lib/queries/opportunities'
 import { formatDate } from '@/lib/utils/dates'
 
 const SIGNAL_ITEMS = [
@@ -19,43 +17,33 @@ const SIGNAL_ITEMS = [
   'n8n orchestrated',
 ]
 
-export default function FeedPage() {
+export default function HomePage() {
   const today = new Date().toISOString().split('T')[0]
 
   return (
     <>
       <SiteHeader />
       <main className="min-h-screen editorial-grain">
-        {/* Editorial masthead */}
+        {/* Masthead */}
         <div className="border-b border-border">
           <PageContainer>
             <div className="py-10 md:py-14">
-              <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-                {/* Left — headline block */}
-                <div>
-                  <div className="flex items-center gap-3 mb-4">
-                    <span className="inline-block h-2 w-2 rounded-full bg-brand-primary" />
-                    <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-text-muted">
-                      Daily Intelligence Brief
-                    </span>
-                    <span className="text-[10px] font-mono text-text-muted/60">
-                      {formatDate(today)}
-                    </span>
-                  </div>
-                  <h1 className="text-4xl md:text-5xl font-serif text-text-primary leading-[1.05] mb-3">
-                    Research-Backed<br className="hidden sm:block" /> Opportunities
-                  </h1>
-                  <p className="text-base text-text-secondary max-w-md leading-relaxed">
-                    Product opportunities distilled from peer-reviewed research in mental wellness, behavior change, and health design.
-                  </p>
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="inline-block h-2 w-2 rounded-full bg-brand-primary" />
+                  <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-text-muted">
+                    Innovation Machine
+                  </span>
+                  <span className="text-[10px] font-mono text-text-muted/60">
+                    {formatDate(today)}
+                  </span>
                 </div>
-
-                {/* Right — stats block */}
-                <div className="flex gap-8 md:gap-10">
-                  <StatBlock number="47" label="Opportunities Scored" />
-                  <StatBlock number="12" label="Blueprints Generated" />
-                  <StatBlock number="3" label="Prototypes Live" />
-                </div>
+                <h1 className="text-4xl md:text-5xl font-serif text-text-primary leading-[1.05] mb-3">
+                  Research to Product
+                </h1>
+                <p className="text-base text-text-secondary max-w-lg leading-relaxed">
+                  Each prototype below was generated from a peer-reviewed study. Click any to explore the research, scoring, and live prototype.
+                </p>
               </div>
             </div>
           </PageContainer>
@@ -76,10 +64,10 @@ export default function FeedPage() {
           </Marquee>
         </div>
 
-        {/* Feed content */}
+        {/* Gallery */}
         <PageContainer className="py-10 md:py-14">
-          <Suspense fallback={<FeedSkeleton />}>
-            <FeedContent />
+          <Suspense fallback={<GallerySkeleton />}>
+            <GalleryContent />
           </Suspense>
         </PageContainer>
       </main>
@@ -88,82 +76,36 @@ export default function FeedPage() {
   )
 }
 
-async function FeedContent() {
-  const { items, total } = await getOpportunities()
+async function GalleryContent() {
+  const { items } = await getOpportunitiesWithPrototypes()
 
   if (items.length === 0) {
     return <FeedEmptyState />
   }
 
-  const [featured, ...rest] = items
-
-  return (
-    <div className="space-y-12">
-      {/* Featured opportunity — hero treatment */}
-      <section>
-        <FeaturedOpportunity opportunity={featured} />
-      </section>
-
-      {/* Previous opportunities */}
-      {rest.length > 0 && (
-        <section>
-          <div className="editorial-rule mb-8">
-            <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-text-muted whitespace-nowrap">
-              Previous Opportunities
-              <span className="ml-2 text-text-muted/50">
-                {rest.length} of {total - 1}
-              </span>
-            </span>
-          </div>
-          <FeedGrid opportunities={rest} />
-        </section>
-      )}
-    </div>
-  )
+  return <PrototypeGallery items={items} />
 }
 
-function StatBlock({ number, label }: { number: string; label: string }) {
+function GallerySkeleton() {
   return (
-    <div className="text-right md:text-left">
-      <p className="text-2xl md:text-3xl font-serif text-text-primary leading-none">{number}</p>
-      <p className="text-[10px] font-mono uppercase tracking-wider text-text-muted mt-1.5">{label}</p>
-    </div>
-  )
-}
-
-function FeedSkeleton() {
-  return (
-    <div className="space-y-12">
-      {/* Featured skeleton */}
-      <div className="rounded-2xl border border-border bg-surface overflow-hidden">
-        <div className="h-[2px] bg-gradient-to-r from-brand-primary/20 via-border to-transparent" />
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr,340px]">
-          <div className="p-8 md:p-10 lg:p-12 space-y-4">
-            <div className="h-3 w-32 rounded bg-muted animate-pulse" />
-            <div className="h-10 w-3/4 rounded bg-muted animate-pulse" />
-            <div className="h-5 w-full rounded bg-muted animate-pulse" />
-            <div className="space-y-2 pt-4">
-              <div className="h-2 w-full rounded bg-muted animate-pulse" />
-              <div className="h-2 w-full rounded bg-muted animate-pulse" />
-              <div className="h-2 w-3/4 rounded bg-muted animate-pulse" />
-              <div className="h-2 w-5/6 rounded bg-muted animate-pulse" />
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {[...Array(6)].map((_, i) => (
+        <div key={i} className="rounded-xl border border-border bg-surface overflow-hidden">
+          <div className="aspect-[4/3] bg-muted animate-pulse" />
+          <div className="p-5 space-y-3">
+            <div className="flex justify-between">
+              <div className="h-3 w-20 rounded bg-muted animate-pulse" />
+              <div className="h-5 w-8 rounded-full bg-muted animate-pulse" />
+            </div>
+            <div className="h-5 w-3/4 rounded bg-muted animate-pulse" />
+            <div className="h-4 w-full rounded bg-muted animate-pulse" />
+            <div className="flex gap-1.5">
+              <div className="h-5 w-16 rounded-full bg-muted animate-pulse" />
+              <div className="h-5 w-14 rounded-full bg-muted animate-pulse" />
             </div>
           </div>
-          <div className="flex items-center justify-center p-12 border-t lg:border-t-0 lg:border-l border-border bg-muted/30">
-            <div className="h-36 w-36 rounded-full bg-muted animate-pulse" />
-          </div>
         </div>
-      </div>
-
-      {/* Grid skeleton */}
-      <div>
-        <div className="h-3 w-40 rounded bg-muted animate-pulse mb-8" />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {[...Array(4)].map((_, i) => (
-            <OpportunityCardSkeleton key={i} />
-          ))}
-        </div>
-      </div>
+      ))}
     </div>
   )
 }
