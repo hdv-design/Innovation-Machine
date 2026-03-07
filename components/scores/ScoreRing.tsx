@@ -2,6 +2,7 @@
 
 import { getScoreColor, getScoreTier, getScoreRingArc } from '@/lib/utils/scores'
 import { cn } from '@/lib/utils/cn'
+import { NumberTicker } from '@/components/ui/number-ticker'
 
 interface ScoreRingProps {
   value: number
@@ -56,9 +57,11 @@ export function ScoreRing({ value, size = 'md', className, showLabel = false, la
         </svg>
         {/* Value label in center */}
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className={cn('font-mono font-medium', fontSize)} style={{ color: hex }}>
-            {value}
-          </span>
+          <NumberTicker
+            value={value}
+            className={cn('font-mono font-medium', fontSize)}
+            style={{ color: hex }}
+          />
         </div>
       </div>
       {showLabel && label && (

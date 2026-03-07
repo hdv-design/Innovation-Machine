@@ -4,6 +4,7 @@ import { CompositeScore } from '@/components/scores/CompositeScore'
 import { ScoreBar } from '@/components/scores/ScoreBar'
 import { DailyLabel } from './DailyLabel'
 import { Pill } from '@/components/ui/Pill'
+import { GlowingEffect } from '@/components/ui/glowing-effect'
 import { cn } from '@/lib/utils/cn'
 
 interface OpportunityCardProps {
@@ -19,12 +20,19 @@ export function OpportunityCard({ opportunity, featured = false, className }: Op
     <Link href={`/idea/${opportunity.id}`} className="block group">
       <article
         className={cn(
-          'bg-surface border border-border rounded-xl p-6 transition-all duration-200',
+          'relative bg-surface border border-border rounded-xl p-6 transition-all duration-200',
           'group-hover:shadow-md group-hover:border-text-muted',
           featured && 'border-brand-primary/20 bg-brand-light/10',
           className
         )}
       >
+        <GlowingEffect
+          disabled={false}
+          spread={30}
+          proximity={64}
+          inactiveZone={0.1}
+          borderWidth={1.5}
+        />
         <div className="flex items-start justify-between gap-4">
           {/* Main content */}
           <div className="flex-1 min-w-0">
