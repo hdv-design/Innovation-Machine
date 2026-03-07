@@ -39,7 +39,7 @@ export function ScoreRing({ value, size = 'md', className, showLabel = false, la
             cy={cy}
             r={r}
             fill="none"
-            stroke="#E8E4DF"
+            stroke="#2A2A2E"
             strokeWidth={strokeWidth}
           />
           {/* Progress arc */}

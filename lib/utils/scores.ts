@@ -16,10 +16,10 @@ export function getScoreTier(value: number): ScoreTier {
 // ============================================================
 
 export const SCORE_TIER_COLORS: Record<ScoreTier, { text: string; bg: string; hex: string }> = {
-  low: { text: 'text-red-600', bg: 'bg-red-100', hex: '#DC2626' },
-  moderate: { text: 'text-amber-600', bg: 'bg-amber-100', hex: '#D97706' },
-  strong: { text: 'text-emerald-600', bg: 'bg-emerald-100', hex: '#059669' },
-  exceptional: { text: 'text-indigo-700', bg: 'bg-indigo-50', hex: '#4338CA' },
+  low: { text: 'text-red-400', bg: 'bg-red-400/15', hex: '#F87171' },
+  moderate: { text: 'text-amber-400', bg: 'bg-amber-400/15', hex: '#FBBF24' },
+  strong: { text: 'text-emerald-400', bg: 'bg-emerald-400/15', hex: '#34D399' },
+  exceptional: { text: 'text-indigo-400', bg: 'bg-indigo-400/15', hex: '#818CF8' },
 }
 
 export function getScoreColor(value: number): { text: string; bg: string; hex: string } {

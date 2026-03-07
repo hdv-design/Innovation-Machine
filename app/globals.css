@@ -3,14 +3,14 @@
 @tailwind utilities;
 
 :root {
-  --font-inter: 'Inter', system-ui, sans-serif;
-  --font-instrument-serif: 'Instrument Serif', Georgia, serif;
+  --font-plus-jakarta: 'Plus Jakarta Sans', system-ui, sans-serif;
+  
   --font-jetbrains-mono: 'JetBrains Mono', Menlo, monospace;
 }
 
 body {
-  background-color: #FAFAF9;
-  color: #1A1714;
+  background-color: #0A0A0B;
+  color: #F0F0F2;
 }
 
 /* Smooth scrolling */
@@ -23,10 +23,10 @@ html {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #F4F1ED;
+  background: #1C1C1F;
 }
 ::-webkit-scrollbar-thumb {
-  background: #E8E4DF;
+  background: #2A2A2E;
   border-radius: 3px;
 }
 
@@ -67,12 +67,12 @@ html {
   content: '';
   flex: 1;
   height: 1px;
-  background: #E8E4DF;
+  background: #2A2A2E;
 }
 
 /* Signal strip refined styling */
 .signal-strip {
-  background: linear-gradient(180deg, #F4F1ED 0%, #FAFAF9 100%);
-  border-top: 1px solid #E8E4DF;
-  border-bottom: 1px solid #E8E4DF;
+  background: linear-gradient(180deg, #141416 0%, #0A0A0B 100%);
+  border-top: 1px solid #2A2A2E;
+  border-bottom: 1px solid #2A2A2E;
 }
