@@ -12,7 +12,7 @@ export function PrototypeThumbnail({ html, appName, className }: PrototypeThumbn
   return (
     <div
       className={cn(
-        'relative w-full overflow-hidden rounded-lg bg-white border border-border',
+        'relative w-full overflow-hidden rounded-t-2xl',
         'aspect-[4/3]',
         className
       )}
@@ -35,8 +35,12 @@ export function PrototypeThumbnail({ html, appName, className }: PrototypeThumbn
           loading="lazy"
         />
       </div>
-      {/* Hover overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+      {/* Glass reflection highlight at top */}
+      <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-white/[0.06] to-transparent pointer-events-none" />
+      {/* Hover overlay with iridescent tint */}
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0B]/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      {/* Bottom edge blend into card body */}
+      <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
     </div>
   )
 }

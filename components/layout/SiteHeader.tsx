@@ -3,16 +3,14 @@ import { PageContainer } from './PageContainer'
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 glass-header">
       <PageContainer>
         <div className="flex h-16 items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="h-7 w-7 rounded-lg bg-brand-primary flex items-center justify-center">
-              <span className="text-white font-serif text-sm font-normal">M</span>
-            </div>
+            <div className="iridescent-dot shrink-0" />
             <div className="flex flex-col leading-tight">
               <span className="text-sm font-semibold text-text-primary">Minding Labs</span>
-              <span className="text-xs text-text-muted">Research-to-App Engine</span>
+              <span className="text-[10px] text-text-muted tracking-wide">Research-to-App Engine</span>
             </div>
           </Link>
 

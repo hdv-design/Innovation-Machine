@@ -76,3 +76,166 @@ html {
   border-top: 1px solid #2A2A2E;
   border-bottom: 1px solid #2A2A2E;
 }
+
+/* ============================================
+   IRIDESCENT GLASS SYSTEM
+   ============================================ */
+
+/* Animated iridescent gradient that shifts colors */
+@keyframes iridescent-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes glass-shimmer {
+  0%   { opacity: 0; transform: translateX(-100%) rotate(15deg); }
+  50%  { opacity: 0.12; }
+  100% { opacity: 0; transform: translateX(100%) rotate(15deg); }
+}
+
+/* Glass card base */
+.glass-card {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.02) 50%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+/* Iridescent border glow */
+.glass-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 120, 180, 0.3),
+    rgba(120, 160, 255, 0.3),
+    rgba(255, 180, 80, 0.2),
+    rgba(160, 120, 255, 0.3),
+    rgba(80, 220, 255, 0.2),
+    rgba(255, 120, 180, 0.3)
+  );
+  background-size: 300% 300%;
+  animation: iridescent-shift 8s ease infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.5;
+  transition: opacity 0.4s ease;
+  z-index: 1;
+}
+.glass-card:hover::before {
+  opacity: 1;
+}
+
+/* Shimmer light sweep on hover */
+.glass-card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 45%,
+    rgba(255, 255, 255, 0.15) 50%,
+    rgba(255, 255, 255, 0.08) 55%,
+    transparent 100%
+  );
+  transform: rotate(15deg) translateX(-100%);
+  transition: none;
+  pointer-events: none;
+  z-index: 2;
+}
+.glass-card:hover::after {
+  animation: glass-shimmer 0.8s ease-out forwards;
+}
+
+/* Inner glow for glass depth */
+.glass-inner-glow {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.1);
+}
+
+/* Iridescent dot accent */
+.iridescent-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF78B4, #78A0FF, #FFB450, #A078FF);
+  background-size: 300% 300%;
+  animation: iridescent-shift 6s ease infinite;
+}
+
+/* Glass header */
+.glass-header {
+  background: rgba(10, 10, 11, 0.7);
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Glass pill/badge */
+.glass-pill {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Ambient background glow blobs */
+.ambient-glow {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+}
+.ambient-glow-1 {
+  top: -20%;
+  right: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(255, 120, 180, 0.06) 0%, transparent 70%);
+}
+.ambient-glow-2 {
+  bottom: -10%;
+  left: -10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(120, 160, 255, 0.05) 0%, transparent 70%);
+}
+.ambient-glow-3 {
+  top: 40%;
+  left: 30%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(255, 180, 80, 0.04) 0%, transparent 70%);
+}
+
+/* Glass skeleton shimmer */
+@keyframes skeleton-glass {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton-glass {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.03) 25%,
+    rgba(255,255,255,0.08) 50%,
+    rgba(255,255,255,0.03) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-glass 1.8s ease-in-out infinite;
+}
